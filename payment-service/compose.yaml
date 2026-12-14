@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: paymentflow-postgres
+    environment:
+      POSTGRES_USER: paymentflow
+      POSTGRES_PASSWORD: paymentflow_dev
+      POSTGRES_DB: paymentflow
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - paymentflow_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:latest
+    container_name: paymentflow-kafka
+    ports:
+      - "127.0.0.1:9092:9092"
+volumes:
+  paymentflow_pgdata:
