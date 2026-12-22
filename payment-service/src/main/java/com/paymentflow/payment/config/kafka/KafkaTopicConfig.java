@@ -1,7 +1,6 @@
 package com.paymentflow.payment.config.kafka;
 
 import org.apache.kafka.clients.admin.NewTopic;
-import org.apache.kafka.common.requests.OffsetCommitResponse;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
