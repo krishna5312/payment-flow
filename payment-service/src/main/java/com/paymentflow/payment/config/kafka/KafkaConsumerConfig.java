@@ -1,6 +1,7 @@
 package com.paymentflow.payment.config.kafka;
 
 import com.paymentflow.payment.event.PaymentCreatedEvent;
+import jakarta.validation.ValidationException;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.slf4j.Logger;
@@ -10,8 +11,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.core.ConsumerFactory;
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
+import org.springframework.kafka.support.ExponentialBackOffWithMaxRetries;
+import org.springframework.kafka.support.serializer.DeserializationException;
 import org.springframework.kafka.support.serializer.ErrorHandlingDeserializer;
 import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 import org.springframework.util.backoff.FixedBackOff;
@@ -52,14 +56,15 @@ public class KafkaConsumerConfig {
     }
 
     @Bean
-    public DefaultErrorHandler errorHandler(DeadLetterPublishingRecoverer publisher) {
-        var handler = new DefaultErrorHandler(publisher, new FixedBackOff(1000L, 2L));
+    DefaultErrorHandler errorHandler(KafkaTemplate<String, PaymentCreatedEvent> template) {
+        var recoverer = new DeadLetterPublishingRecoverer(template);         // -> <topic>.DLT
+        var backoff = new ExponentialBackOffWithMaxRetries(3);
+        backoff.setInitialInterval(500);
+        backoff.setMultiplier(2.0);
 
-        handler.setRetryListeners((record, exception, attempt) ->
-                log.error("Failed to consume {}-{} at offset {} (attempt {})",
-                        record.topic(), record.partition(), record.offset(),
-                        attempt, exception));
-
+        var handler = new DefaultErrorHandler(recoverer, backoff);
+        handler.addNotRetryableExceptions(DeserializationException.class,
+                ValidationException.class);
         return handler;
     }
 }
