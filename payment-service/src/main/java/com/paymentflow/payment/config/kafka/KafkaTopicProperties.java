@@ -1,4 +1,4 @@
-package com.paymentflow.payment.config.kafka;
+package payment.config.kafka;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

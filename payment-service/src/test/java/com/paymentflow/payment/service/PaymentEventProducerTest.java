@@ -12,11 +12,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class PaymentEventProducerTest {
 
     @Autowired
-    PaymentEventProducer paymentEventProducer;
+    PaymentEventProducerWithStringMessage paymentEventProducerWithStringMessage;
 
     @Test
     public void testPublishMessage() {
-       var metadata = paymentEventProducer.publishMessage("smoke-003", "paymentflow-smoke-test");
+       var metadata = paymentEventProducerWithStringMessage.publishMessage("smoke-003", "paymentflow-smoke-test");
         System.out.printf("Topic: %s, partition: %d, offset: %d%n", metadata.topic(), metadata.partition(), metadata.offset());
     }
 
@@ -24,6 +24,6 @@ public class PaymentEventProducerTest {
     @Test
     public void testWhenKafkaIsNotAvailable(){
         assertThrows(KafkaException.class,
-                () -> paymentEventProducer.publishMessage("key","message"));
+                () -> paymentEventProducerWithStringMessage.publishMessage("key","message"));
     }
 }

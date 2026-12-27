@@ -3,6 +3,7 @@ package com.paymentflow.payment.service;
 import com.paymentflow.payment.config.kafka.KafkaTopicProperties;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
@@ -11,12 +12,12 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
 @Service
-public class PaymentEventProducer {
+public class PaymentEventProducerWithStringMessage {
 
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final KafkaTopicProperties kafkaTopicProperties;
 
-    public PaymentEventProducer(KafkaTemplate<String, String> kafkaTemplate, KafkaTopicProperties kafkaTopicProperties){
+    public PaymentEventProducerWithStringMessage(@Qualifier("kafkaTemplate") KafkaTemplate<String, String> kafkaTemplate, KafkaTopicProperties kafkaTopicProperties){
         this.kafkaTemplate = kafkaTemplate;
         this.kafkaTopicProperties = kafkaTopicProperties;
     }
