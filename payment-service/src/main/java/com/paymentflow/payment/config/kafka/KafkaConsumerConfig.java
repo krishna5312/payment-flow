@@ -18,7 +18,6 @@ import org.springframework.kafka.support.ExponentialBackOffWithMaxRetries;
 import org.springframework.kafka.support.serializer.DeserializationException;
 import org.springframework.kafka.support.serializer.ErrorHandlingDeserializer;
 import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
-import org.springframework.util.backoff.FixedBackOff;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -57,7 +56,7 @@ public class KafkaConsumerConfig {
 
     @Bean
     DefaultErrorHandler errorHandler(KafkaTemplate<String, PaymentCreatedEvent> template) {
-        var recoverer = new DeadLetterPublishingRecoverer(template);         // -> <topic>.DLT
+        var recoverer = new DeadLetterPublishingRecoverer(template);
         var backoff = new ExponentialBackOffWithMaxRetries(3);
         backoff.setInitialInterval(500);
         backoff.setMultiplier(2.0);

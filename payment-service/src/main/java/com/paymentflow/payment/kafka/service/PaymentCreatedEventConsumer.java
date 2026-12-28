@@ -1,4 +1,4 @@
-package com.paymentflow.payment.service;
+package com.paymentflow.payment.kafka.service;
 
 import com.paymentflow.payment.entity.PaymentCreatedEventEntity;
 import com.paymentflow.payment.event.PaymentCreatedEvent;
