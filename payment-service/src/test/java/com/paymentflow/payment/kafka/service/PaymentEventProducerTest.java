@@ -1,4 +1,4 @@
-package com.paymentflow.payment.service;
+package com.paymentflow.payment.kafka.service;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
