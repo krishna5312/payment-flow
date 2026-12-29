@@ -1,4 +1,4 @@
-CREATE TABLE payment_created_event
+CREATE TABLE IF NOT EXISTS payment_created_event
 (
     event_id       UUID NOT NULL,
     event_type     VARCHAR(255),
