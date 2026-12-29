@@ -27,6 +27,6 @@ public class PaymentCreatedEventConsumer {
     }
 
     private PaymentCreatedEventEntity convertEventToEntity(PaymentCreatedEvent event) {
-        return new PaymentCreatedEventEntity(event.eventId(), event.eventType(), event.schemaVersion(), event.paymentId(), event.amount(), event.currency(), Instant.now());
+        return new PaymentCreatedEventEntity(event.eventType(), event.schemaVersion(), event.paymentId(), event.amount(), event.currency(), Instant.now());
     }
 }
