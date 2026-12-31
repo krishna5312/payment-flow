@@ -1,6 +1,8 @@
 package com.paymentflow.payment.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -16,7 +18,6 @@ import java.util.UUID;
 @Table(name = "payment_created_event")
 public class PaymentCreatedEventEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID eventId;
 
     private String eventType;

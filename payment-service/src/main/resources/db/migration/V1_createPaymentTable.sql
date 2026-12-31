@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS payment_entity
+CREATE TABLE IF NOT EXISTS payments
 (
     id              UUID NOT NULL,
     amount          NUMERIC(19, 2),

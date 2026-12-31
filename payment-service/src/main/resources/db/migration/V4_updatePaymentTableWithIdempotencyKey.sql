@@ -1,2 +1,2 @@
-ALTER TABLE payment_entity
+ALTER TABLE IF EXISTS payment_entity
     RENAME TO payments;

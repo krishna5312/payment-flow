@@ -11,7 +11,6 @@ import com.paymentflow.payment.repository.PaymentRepository;
 import com.paymentflow.payment.repository.PublishPaymentEventRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,7 +45,7 @@ public class PaymentService {
     }
 
     private PublishPaymentEventEntity createPublishPaymentEntity(UUID eventUid, PaymentEntity savedPayment) {
-        return new PublishPaymentEventEntity(eventUid, PublishStatus.PENDING, 1, savedPayment.getId());
+        return new PublishPaymentEventEntity(eventUid, PublishStatus.PENDING, 1, savedPayment.getId(), Instant.now());
     }
 
     private PaymentCreatedEvent generatePaymentCreatedEvent(PaymentEntity savedPayment, UUID eventUid) {
